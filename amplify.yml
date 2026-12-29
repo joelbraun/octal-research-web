@@ -3,7 +3,8 @@ frontend:
   phases:
     preBuild:
       commands:
-        - rvm use --install 3.4
+        - rvm use 3.2.2
+        - gem install bundler -v 4.0.20 --no-document
         - bundle config set --local path vendor/bundle
         - bundle config set --local frozen true
         - bundle install

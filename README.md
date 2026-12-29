@@ -1,6 +1,6 @@
 # Octal Research website
 
-A Jekyll site. Needs Ruby 3.2 or later (Amplify builds with 3.4).
+A Jekyll site. Needs Ruby 3.2 or later (Amplify builds with its preinstalled 3.2.2).
 
     bundle install
     bundle exec jekyll serve
