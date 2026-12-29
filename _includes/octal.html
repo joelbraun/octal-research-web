@@ -1,0 +1,8 @@
+{%- comment -%} Prints include.n (a positive integer) in base 8. {%- endcomment -%}
+{%- assign rest = include.n -%}{%- assign out = "" -%}
+{%- for i in (1..8) -%}
+{%- if rest > 0 -%}
+{%- assign digit = rest | modulo: 8 -%}{%- assign out = out | prepend: digit -%}{%- assign rest = rest | divided_by: 8 -%}
+{%- endif -%}
+{%- endfor -%}
+{{- out -}}

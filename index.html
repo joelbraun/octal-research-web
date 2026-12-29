@@ -1,0 +1,24 @@
+---
+layout: default
+---
+<section class="hero">
+  <div class="hero-text">
+    <h1>Every octal digit is the corner of a cube</h1>
+    <p>Make three yes-or-no choices and you land on one of eight corners. Try it.</p>
+    <fieldset class="switches">
+      <legend class="visually-hidden">Choose which values to add</legend>
+      <label><input type="checkbox" value="4" checked><span>4</span></label>
+      <label><input type="checkbox" value="2"><span>2</span></label>
+      <label><input type="checkbox" value="1" checked><span>1</span></label>
+    </fieldset>
+    <p class="readout" aria-live="polite">4 + 1 is corner 5</p>
+  </div>
+  {% include cube.html %}
+</section>
+
+<section class="recent">
+  <h2>Notes</h2>
+  <p>Octal Research publishes its work here. The notes are numbered in octal, so the eighth one is note 10.</p>
+  {% include notes.html %}
+</section>
+<script src="{{ '/assets/cube.js' | relative_url }}" defer></script>

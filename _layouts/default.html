@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="{{ site.lang }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" type="image/svg+xml" href="{{ '/assets/icon.svg' | relative_url }}">
+  <link rel="preload" href="{{ '/assets/fonts/atkinson-hyperlegible-next.woff2' | relative_url }}" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="{{ '/assets/site.css' | relative_url }}">
+  {% seo %}
+  {% feed_meta %}
+</head>
+<body>
+  <a class="skip" href="#content">Skip to content</a>
+  <header class="top">
+    <a class="logo" href="{{ '/' | relative_url }}"><img src="{{ '/assets/logo.svg' | relative_url }}" width="624" height="136" alt="Octal Research home"></a>
+    <nav aria-label="Main">
+      <a href="{{ '/notes/' | relative_url }}"{% if page.url == '/notes/' %} aria-current="page"{% endif %}>Notes</a>
+      <a href="{{ '/about/' | relative_url }}"{% if page.url == '/about/' %} aria-current="page"{% endif %}>About</a>
+    </nav>
+  </header>
+  <main id="content">
+{{ content }}
+  </main>
+  <footer class="bottom">
+    <p>&copy; {{ site.time | date: "%Y" }} {{ site.title }}</p>
+    {% if site.email != "" %}<a href="mailto:{{ site.email }}">{{ site.email }}</a>{% endif %}
+    <a href="{{ '/feed.xml' | relative_url }}">RSS feed</a>
+  </footer>
+</body>
+</html>

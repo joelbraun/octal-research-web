@@ -1,0 +1,17 @@
+---
+layout: default
+---
+{%- for post in site.posts -%}{%- if post.url == page.url -%}{%- assign n = site.posts.size | minus: forloop.index0 -%}{%- endif -%}{%- endfor -%}
+<article class="reading">
+  <h1>{{ page.title | escape }}</h1>
+  <p class="byline">Note {% include octal.html n=n %}, published <time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: "%-d %B %Y" }}</time></p>
+  <div class="prose">
+{{ content }}
+  </div>
+  {% if page.previous or page.next %}
+  <nav class="adjacent" aria-label="Other notes">
+    {% if page.previous %}<p>Previous note<br><a href="{{ page.previous.url | relative_url }}">{{ page.previous.title | escape }}</a></p>{% endif %}
+    {% if page.next %}<p>Next note<br><a href="{{ page.next.url | relative_url }}">{{ page.next.title | escape }}</a></p>{% endif %}
+  </nav>
+  {% endif %}
+</article>

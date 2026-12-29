@@ -1,0 +1,26 @@
+title: Octal Research
+description: Notes from Octal Research, numbered in base 8.
+lang: en
+
+# Set this to the live address before deploying. Feed, sitemap and
+# social links are built from it.
+url: ""
+baseurl: ""
+
+# Shown in the footer when filled in.
+email: ""
+
+permalink: /notes/:title/
+
+plugins:
+  - jekyll-feed
+  - jekyll-seo-tag
+  - jekyll-sitemap
+
+defaults:
+  - scope: { path: "", type: posts }
+    values: { layout: note }
+  - scope: { path: "", type: pages }
+    values: { layout: page }
+
+exclude: [README.md, Gemfile, Gemfile.lock, amplify.yml, vendor]
